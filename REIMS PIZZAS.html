@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzería - Arma tu pizza</title>
+
+<style>
+/* Fondo cálido estilo pizzería */
+body, html {
+  margin:0;
+  padding:0;
+  height:100%;
+  width:100%;
+  font-family: Arial, sans-serif;
+  background-color: black;
+  overflow-x: hidden;
+}
+.background-fijo {
+  background: url('https://primary.jwwb.nl/public/x/g/w/temp-saqqrmveoryrastofzrk/fondo-menor-high.webp') no-repeat center center fixed;
+  background-size: cover;
+  position: fixed;
+  top:0; left:0;
+  height:100vh;
+  width:100vw;
+  z-index:-10;
+}
+
+/* Logo animado */
+.logo-container {
+  text-align: center;
+  padding: 30px 10px 10px;
+}
+.logo-palpitante {
+  max-width: 280px;
+  width: 90%;
+  animation: pulse 3s infinite ease-in-out;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.95; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Texto promocional */
+.texto-promocional {
+  font-size: 1.6em;
+  font-weight: bold;
+  color: white;
+  text-align:center;
+  margin-top: 10px;
+}
+
+/* Títulos de secciones */
+.titulo-seccion {
+  font-size: 1.8em;
+  color: #fff;
+  font-weight: bold;
+  text-align:center;
+  margin: 40px auto 20px;
+}
+
+/* Tarjetas de productos */
+.seccion-productos {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  padding:10px;
+}
+.tarjeta-producto {
+  width:280px;
+  max-width:95%;
+  background-color: rgba(255,255,255,0.08);
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+  box-shadow:0 8px 20px rgba(0,0,0,0.5);
+  cursor:zoom-in;
+  transition: transform 0.3s ease;
+}
+.tarjeta-producto:hover { transform: scale(1.02); }
+.tarjeta-producto img { width:100%; height:auto; display:block; }
+.titulo-producto { font-size:1.3em; font-weight:bold; margin:10px 0 5px; }
+.descripcion-producto { font-size:1em; padding:0 10px 15px; }
+
+/* Footer */
+.footer-titulo { font-size:1.7em; font-weight:600; margin-top:50px; margin-bottom:10px; text-align:center; color:white; }
+.telefono-footer { font-size:1.8em; font-weight:bold; text-align:center; color:white; }
+.link-telefono { text-decoration:none; color:white; }
+.link-telefono:hover { color:#ffcc00; }
+.direccion { font-size:1em; margin-bottom:40px; text-align:center; color:white; }
+
+/* Modal para ampliar imágenes */
+.modal {
+  display:none;
+  position:fixed;
+  z-index:1000;
+  padding-top:40px;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background-color: rgba(0,0,0,0.95);
+  cursor: zoom-out;
+}
+.modal-contenido {
+  margin:auto;
+  display:block;
+  width:90%;
+  max-width:700px;
+  border-radius:10px;
+}
+.cerrar-modal {
+  position:absolute;
+  top:15px;
+  right:25px;
+  color:white;
+  font-size:40px;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="background-fijo"></div>
+
+<div class="logo-container">
+  <img src="https://primary.jwwb.nl/public/x/g/w/temp-saqqrmveoryrastofzrk/logo-1-high-2eooc0.png" alt="Logo Pizzería" class="logo-palpitante">
+</div>
+
+<p class="texto-promocional">🍕 Arma la pizza a tu gusto 🍕</p>
+
+<!-- Secciones de productos (puedes mantener todas tus tarjetas aquí) -->
+<p class="titulo-seccion">PIZZAS TRADICIONALES</p>
+<div class="seccion-productos">
+  <div class="tarjeta-producto">
+    <img src="https://primary.jwwb.nl/public/x/g/w/temp-saqqrmveoryrastofzrk/creatine-1-5-high.png" alt="Americana" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">Americana</p>
+    <p class="descripcion-producto">Jamón, piña y cerezas</p>
+  </div>
+  <div class="tarjeta-producto">
+    <img src="https://primary.jwwb.nl/public/x/g/w/temp-saqqrmveoryrastofzrk/creatine-1-2-high.png" alt="Inglesa" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">Inglesa</p>
+    <p class="descripcion-producto">Jamón, piña y champiñones</p>
+  </div>
+  <div class="tarjeta-producto">
+    <img src="https://primary.jwwb.nl/public/x/g/w/temp-saqqrmveoryrastofzrk/creatine-1-high.png" alt="Del Campo" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">Del Campo</p>
+    <p class="descripcion-producto">Champiñones, pimientos, peperoni y cebolla</p>
+  </div>
+</div>
+
+<p class="titulo-seccion">PIZZAS ARTESANALES</p>
+<div class="seccion-productos">
+  <div class="tarjeta-producto">
+    <img src="https://primary.jwwb.nl/public/x/g/w/temp-saqqrmveoryrastofzrk/creatine-1-3-high.png" alt="La Elegante" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">La Elegante</p>
+    <p class="descripcion-producto">Champiñones, jamón, tocino, pimientos, elote y cebolla caramelizada</p>
+  </div>
+  <div class="tarjeta-producto">
+    <img src="https://primary.jwwb.nl/public/x/g/w/temp-saqqrmveoryrastofzrk/creatine-1-high.png" alt="Parrillada" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">Parrillada</p>
+    <p class="descripcion-producto">Arrachera, frijoles, cebollitas y chorizo</p>
+  </div>
+</div>
+
+<p class="titulo-seccion">BEBIDAS</p>
+<div class="seccion-productos">
+  <div class="tarjeta-producto">
+    <img src="https://thumbs.dreamstime.com/b/botellas-de-refrescos-globales-clasificados-93282709.jpg" alt="Refresco" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">Refresco</p>
+  </div>
+  <div class="tarjeta-producto">
+    <img src="https://aneabe.com/wp-content/uploads/2021/09/shutterstock_2000233964-scaled.jpg" alt="Agua Natural" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">Agua Natural</p>
+  </div>
+  <div class="tarjeta-producto">
+    <img src="https://foodandwineespanol.com/wp-content/uploads/2021/05/destacada_aguapolvosaborizante.webp" alt="Agua de sabor" onclick="abrirModal(this.src)">
+    <p class="titulo-producto">Agua de sabor</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<p class="footer-titulo">CONTÁCTANOS</p>
+<p class="telefono-footer"><a href="tel:1234567890" class="link-telefono">📞 123 456 7890</a></p>
+<p class="direccion">Av. Pizza Feliz #123, Col. Mozzarella, Durango, México.</p>
+
+<!-- Modal -->
+<div id="modalMenu" class="modal" onclick="cerrarModal()">
+  <span class="cerrar-modal">×</span>
+  <img class="modal-contenido" id="imgModal">
+</div>
+
+<script>
+const modal = document.getElementById('modalMenu');
+const modalImg = document.getElementById('imgModal');
+
+function abrirModal(src) {
+  modal.style.display = 'block';
+  modalImg.src = src;
+}
+
+function cerrarModal() {
+  modal.style.display = 'none';
+}
+</script>
+
+</body>
+</html>
